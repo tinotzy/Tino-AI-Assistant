@@ -3,6 +3,8 @@ package com.tinoaixd.assistant
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.os.Build
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -27,14 +29,20 @@ private val Muted = Color(0xFFB8ADC9)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { TinoApp() }
+        setContent { TinoApp(intent.getStringExtra("open_tool").orEmpty()) }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        setContent { TinoApp(intent.getStringExtra("open_tool").orEmpty()) }
     }
 }
 
 @Composable
-private fun TinoApp() {
+private fun TinoApp(initialTool: String = "") {
     var tab by remember { mutableStateOf("TINO") }
-    var tool by remember { mutableStateOf("") }
+    var tool by remember { mutableStateOf(initialTool) }
     MaterialTheme(colorScheme = darkColorScheme(primary = Purple, background = Ink, surface = Panel)) {
         Column(Modifier.fillMaxSize().background(Ink).padding(18.dp)) {
             Text("TINO AI", color = Purple, fontSize = 13.sp, fontWeight = FontWeight.Bold)
@@ -54,6 +62,7 @@ private fun TinoApp() {
                 when (tab) {
                     "TINO" -> {
                         Text("Halo, TinoXD.", color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Bold)
+                        FloatingControlPanel()
                         CardPanel("TINO-ASTRA", "Status: BETA FOUNDATION\nBackend AI belum dihubungkan.")
                         CardPanel("AI WEB", "Buka ChatGPT melalui browser.") { tool = "AI WEB" }
                         CardPanel("FITUR UTAMA", "Translate • Ringkas • Area • Petunjuk") { tab = "FITUR" }
@@ -76,6 +85,34 @@ private fun TinoApp() {
                 }
             }
         }
+    }
+}
+
+
+@Composable
+private fun FloatingControlPanel() {
+    val context = LocalContext.current
+    Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+        Button(
+            onClick = {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(context)) {
+                    val permissionIntent = Intent(
+                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:${context.packageName}")
+                    )
+                    context.startActivity(permissionIntent)
+                } else {
+                    val serviceIntent = Intent(context, FloatingMenuService::class.java)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) context.startForegroundService(serviceIntent)
+                    else context.startService(serviceIntent)
+                }
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) { Text("AKTIFKAN FLOATING MENU") }
+        Text(
+            "Izinkan Tampil di atas aplikasi lain jika diminta. Setelah kembali, tekan tombol ini sekali lagi.",
+            color = Muted, fontSize = 12.sp
+        )
     }
 }
 
