@@ -111,9 +111,9 @@ class FloatingMenuService : Service() {
         }
         addMenuItem(panel, "TINO AI • MENU", null, true)
         listOf("AI WEB", "TRANSLATE", "RINGKAS", "AREA", "PETUNJUK").forEach { name ->
-            addMenuItem(panel, name) { openTool(name) }
+            addMenuItem(panel, name, action = { openTool(name) })
         }
-        addMenuItem(panel, "MATIKAN FLOATING") { stopSelf() }
+        addMenuItem(panel, "MATIKAN FLOATING", action = { stopSelf() })
         val params = WindowManager.LayoutParams(
             dp(190), WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
