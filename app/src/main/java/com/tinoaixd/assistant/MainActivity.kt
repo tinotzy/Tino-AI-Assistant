@@ -41,6 +41,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun TinoApp(initialTool: String = "") {
+    val context = LocalContext.current
     var tab by remember { mutableStateOf("TINO") }
     var tool by remember { mutableStateOf(initialTool) }
     MaterialTheme(colorScheme = darkColorScheme(primary = Purple, background = Ink, surface = Panel)) {
@@ -64,7 +65,7 @@ private fun TinoApp(initialTool: String = "") {
                         Text("Halo, TinoXD.", color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Bold)
                         FloatingControlPanel()
                         CardPanel("TINO-ASTRA", "Status: BETA FOUNDATION\nBackend AI belum dihubungkan.")
-                        CardPanel("BROWSER LATIHAN", "Buka halaman latihan di dalam Tino dan pilih teks soal untuk dianalisis.") { startActivity(context, Intent(context, StudyBrowserActivity::class.java)) }
+                        CardPanel("BROWSER LATIHAN", "Buka halaman latihan di dalam Tino dan pilih teks soal untuk dianalisis.") { context.startActivity(Intent(context, StudyBrowserActivity::class.java)) }
                         CardPanel("AI WEB", "Buka ChatGPT melalui browser.") { tool = "AI WEB" }
                         CardPanel("FITUR UTAMA", "Translate • Ringkas • Area • Petunjuk") { tab = "FITUR" }
                     }
