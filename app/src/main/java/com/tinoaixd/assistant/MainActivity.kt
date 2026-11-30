@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun TinoApp() {
-    var tab by remember { mutableStateOf("SENA") }
+    var tab by remember { mutableStateOf("TINO") }
     var tool by remember { mutableStateOf("") }
     MaterialTheme(colorScheme = darkColorScheme(primary = Purple, background = Ink, surface = Panel)) {
         Column(Modifier.fillMaxSize().background(Ink).padding(18.dp)) {
@@ -46,15 +46,15 @@ private fun TinoApp() {
                 ToolPage(tool)
             } else {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    listOf("SENA", "FITUR", "STATUS", "LOG", "DEV").forEach { item ->
+                    listOf("TINO", "FITUR", "STATUS", "LOG", "DEV").forEach { item ->
                         Text(item, color = if (tab == item) Purple else Muted, fontSize = 11.sp,
                             fontWeight = FontWeight.Bold, modifier = Modifier.clickable { tab = item }.padding(vertical = 12.dp))
                     }
                 }
                 when (tab) {
-                    "SENA" -> {
+                    "TINO" -> {
                         Text("Halo, TinoXD.", color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Bold)
-                        CardPanel("SENA-ASTRA", "Status: BETA FOUNDATION\nBackend AI belum dihubungkan.")
+                        CardPanel("TINO-ASTRA", "Status: BETA FOUNDATION\nBackend AI belum dihubungkan.")
                         CardPanel("AI WEB", "Buka ChatGPT melalui browser.") { tool = "AI WEB" }
                         CardPanel("FITUR UTAMA", "Translate • Ringkas • Area • Petunjuk") { tab = "FITUR" }
                     }
